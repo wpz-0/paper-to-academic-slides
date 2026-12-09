@@ -128,12 +128,19 @@ def main() -> int:
         stats["notes_checked"] += 1
         a_tok = {t for t in TOKEN_RE.findall(norm(slide_text(s))) if len(t) > 3 and t not in STOP}
         b_tok = {t for t in TOKEN_RE.findall(norm(note)) if len(t) > 3 and t not in STOP}
-        if a_tok:
-            overlap = len(a_tok & b_tok) / len(a_tok)
-            if overlap > 0.75:
+        if b_tok:
+            # how much of the note is just slide vocabulary (restatement direction)
+            overlap = len(a_tok & b_tok) / len(b_tok)
+            if overlap > 0.6:
                 stats["notes_repeat"] += 1
                 issues.append({"slide": s.get("id", ""), "check": "notes",
-                               "detail": f"notes repeat slide wording (token overlap {overlap:.0%}); add transition/emphasis/backup instead"})
+                               "detail": f"notes repeat slide wording ({overlap:.0%} of the note's words "
+                                         f"already appear on the slide); write transition/emphasis/backup instead"})
+        missing_roles = [k for k in ("transition", "emphasis") if not str(n.get(k, "")).strip()]
+        if missing_roles:
+            stats["notes_repeat"] += 1
+            issues.append({"slide": s.get("id", ""), "check": "notes",
+                           "detail": "notes lack " + " and ".join(missing_roles)})
 
     # ---------- budget
     limit = None

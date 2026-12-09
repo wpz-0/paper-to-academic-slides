@@ -107,7 +107,7 @@ the claims from the paper and refuses to pass a deck that drifted.
 |---|---|---|
 | `numeric_fidelity` | every number+unit on a slide is looked up in the paper's numeric inventory | 41% silently becoming 40%, units dropped |
 | `evidence` | every locator (`Figure 3`, `Table II`, `Section 4.1`) is searched in the extracted text; orphan ids are rejected | citing a figure that does not exist |
-| `notes` | token overlap between notes and slide text; > 75% is rejected | notes that just read the slide aloud |
+| `notes` | notes must carry `transition` and `emphasis`, and fewer than 60% of the note's words may already sit on the slide | notes that just read the slide aloud |
 | `budget` | slide count vs `max_slides`, planned seconds vs `duration` | a 25-page deck for a 10-minute slot |
 | `layout_fit` | per-slide fit status from the build | text squeezed to 8pt or overflowing |
 
@@ -184,7 +184,7 @@ examples/                    synthetic mini example, marked EXAMPLE ONLY
 - **Version:** 1.0.0 (2026-12-09). No external services; no keys; nothing to renew.
 - **Changing the look:** edit the theme constants in `scripts/pptx_min.py` (generated decks)
   or supply a template — `build_deck.py` never overrides a template's theme colours.
-- **Changing the strictness:** thresholds live in `check_deck.py` (`0.75` note overlap,
+- **Changing the strictness:** thresholds live in `check_deck.py` (`0.6` note-word overlap,
   `1.15` time slack). Raise them only with a case in hand that justifies it.
 - **Adding an input format:** add a `read_*` function in `extract_source.py` and a branch in
   `main()`; everything downstream is format-agnostic.

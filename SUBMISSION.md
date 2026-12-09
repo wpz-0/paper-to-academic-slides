@@ -76,7 +76,8 @@ PDF 加密 → 尝试 case 提供的口令，失败即 partial；模板占位符
 |---|---|
 | 把表格里的 `70.9` 改成 `75.9` | `QA_NEEDS_FIX`，`numeric_fidelity`：`'75.9' not found in paper text` |
 | 把某页证据指向不存在的 `Figure 9` | `QA_NEEDS_FIX`，`evidence`：`locator 'Figure 9' not found` |
-| 备注改成复述页面文字 | `QA_NEEDS_FIX`，`notes`：token overlap 超 75% |
+| 备注改成复述页面文字 | `QA_NEEDS_FIX`，`notes`：`100% of the note's words already appear on the slide` |
+| 备注漏写 `emphasis` 字段 | `QA_NEEDS_FIX`，`notes`：`notes lack emphasis` |
 
 也就是说，题面点名的"数值被改写""图表引用错位""备注复读页面"这三类错误，在本方案里**会在交付前被拦住**，
 而不是留给观众发现。正常路径下同一份输入产出 `QA_PASS`、5 页、9 个数字全部命中论文、5 条证据全部可定位、

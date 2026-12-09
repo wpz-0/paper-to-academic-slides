@@ -21,7 +21,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 NS = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
-      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"')
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"')
 
 
 def _txbody(paras, size=1800, color="1F1F1F", bold_first=True):
@@ -194,7 +195,7 @@ def write_deck(slides, out_path, size=(13.333, 7.5), title_meta=None):
         files[f"ppt/slides/slide{i}.xml"] = (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             f'<p:sld {NS}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/>'
-            '<p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree>'
+            '<p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>'
             + "".join(shapes) + "</p:spTree></p:cSld></p:sld>")
 
         notes = s.get("notes", "")
@@ -210,7 +211,7 @@ def write_deck(slides, out_path, size=(13.333, 7.5), title_meta=None):
             "</Relationships>")
         files[f"ppt/notesSlides/notesSlide{i}.xml"] = files[f"ppt/notesSlides/notesSlide{i}.xml"].replace(
             "<p:grpSpPr/></p:spTree>",
-            "<p:grpSpPr/></p:spTree>" + _sp(685800, 4343400, 5486400, 4114800, [(notes, 0)], size=1200))
+            "<p:grpSpPr/>" + _sp(685800, 4343400, 5486400, 4114800, [(notes, 0)], size=1200) + "</p:spTree>")
 
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in files.items():
