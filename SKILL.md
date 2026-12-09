@@ -253,6 +253,8 @@ Before you stop, all of these must be true:
 | `scripts/render_preview.py` | `.pptx` → PDF → PNG (LibreOffice), or a labelled mock-up fallback |
 | `scripts/make_result.py` | builds `result.json` with every `output_contract` field |
 | `scripts/pptx_min.py` | emergency OOXML writer when python-pptx is unavailable |
+| `src/reproduce.py` | one-shot runner for steps 1 and 5 (refuses to invent `outline.json`) |
+| `requirements.txt` | python-pptx, PyMuPDF, Pillow, python-docx |
 | `templates/outline_template.json` | copy this to start `outline.json` |
 | `reference/evidence_rules.md` | what counts as evidence, locator syntax, quoting rules |
 | `reference/page_allocation.md` | page budget for 5/10/20-minute talks and for short papers |

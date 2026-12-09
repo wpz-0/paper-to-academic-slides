@@ -60,6 +60,15 @@ python "$SKILL_DIR/scripts/make_result.py" --case /input/case.json \
 Six commands, four of them mechanical. A full case runs in well under the 900 s budget; the
 model spends its requests on the mainline and the page claims, not on typesetting.
 
+All five mechanical steps are also wrapped by one entry point:
+
+```bash
+python src/reproduce.py --case-dir /input --outline /app/work/outline.json \
+       --work /app/work --out /app/output
+# exit 0 ok · 2 outline missing (the intellectual step is yours) · 3 source unreadable
+#      4 build failed · 5 preview failed · 6 self-check found issues
+```
+
 ### Input
 
 `--input` may be a `.pdf`, a `.docx`, a `.txt`/`.md`, or a directory (the first document
@@ -166,6 +175,8 @@ is the number that matters in practice, and it is the one `qa.json` reports.
 
 ```
 SKILL.md                     entry point: triggers, procedure, hard rules, failure table
+src/reproduce.py             one-shot runner for the five mechanical steps
+requirements.txt             python-pptx, PyMuPDF, Pillow, python-docx
 scripts/extract_source.py    paper -> source.json
 scripts/build_deck.py        outline -> deck.pptx + evidence_map + layout_report
 scripts/check_deck.py        independent audit -> qa.json
