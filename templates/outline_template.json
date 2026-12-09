@@ -1,0 +1,137 @@
+{
+  "case_id": "REPLACE_WITH_case.json.case_id",
+  "deck": {
+    "title": "Paper title as the audience should read it",
+    "subtitle": "One-line takeaway, not the venue name",
+    "authors": "Author list as printed in the paper",
+    "venue": "Venue / year",
+    "date": "",
+    "audience": "e.g. lab meeting, reviewers, students",
+    "language": "en"
+  },
+  "mainline": {
+    "problem": "What is broken or unknown, in one sentence a non-expert can repeat",
+    "gap": "Why existing work did not solve it (name the limitation)",
+    "approach": "The one mechanism this paper introduces",
+    "key_evidence": [
+      "Result 1 with its locator, e.g. 41% less memory at 128k tokens (Figure 1)",
+      "Result 2 with its locator"
+    ],
+    "conclusion": "What is now known that was not known before",
+    "limitations": [
+      "Limitation stated by the authors themselves"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "figure",
+      "locator": "Figure 1",
+      "page": 1,
+      "verbatim": "Exact quote, at most 25 words, copied from the paper",
+      "note": "Conditions that must hold for this number (dataset, metric, baseline)"
+    },
+    {
+      "id": "E2",
+      "kind": "table",
+      "locator": "Table 1",
+      "page": 2,
+      "verbatim": "Exact quote from the caption or the sentence citing the table",
+      "note": ""
+    },
+    {
+      "id": "E3",
+      "kind": "section",
+      "locator": "4 Limitations",
+      "page": 2,
+      "verbatim": "Exact quote of the limitation sentence",
+      "note": ""
+    }
+  ],
+  "slides": [
+    {
+      "id": "s01",
+      "role": "title",
+      "layout": "title",
+      "claim": "Deck title: the finding, not the paper title",
+      "subtitle": "",
+      "evidence": ["E1"],
+      "notes": {
+        "transition": "Why this problem matters to this audience, in one sentence",
+        "emphasis": "The one number that makes the problem urgent",
+        "backup": "",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "s02",
+      "role": "problem",
+      "layout": "bullets",
+      "claim": "A full assertion: what is wrong and how much it costs",
+      "bullets": [
+        {"text": "Short phrase, no sentence longer than 12 words", "level": 0},
+        {"text": "Second supporting phrase", "level": 0}
+      ],
+      "evidence": ["E1"],
+      "notes": {
+        "transition": "Sentence that moves from the title to the cost",
+        "emphasis": "The condition under which the cost is worst",
+        "backup": "Section 2, third paragraph, for the derivation",
+        "seconds": 45
+      }
+    },
+    {
+      "id": "s03",
+      "role": "method",
+      "layout": "figure_left",
+      "claim": "What the mechanism does, stated as a claim",
+      "bullets": [
+        {"text": "Component 1", "level": 0},
+        {"text": "Component 2", "level": 0}
+      ],
+      "evidence": ["E1"],
+      "notes": {
+        "transition": "From the cost to the mechanism",
+        "emphasis": "Which part is learned and which is fixed",
+        "backup": "Equation (2) if asked about complexity",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "s04",
+      "role": "result",
+      "layout": "table",
+      "claim": "The headline number as an assertion",
+      "table": {
+        "rows": [
+          ["setting", "metric A", "metric B"],
+          ["baseline", "value from paper", "value from paper"],
+          ["ours", "value from paper", "value from paper"]
+        ]
+      },
+      "evidence": ["E2"],
+      "notes": {
+        "transition": "Numbers first, interpretation second",
+        "emphasis": "Which comparison carries the claim",
+        "backup": "Full table in the paper, Table 1, including the rows not shown",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "s05",
+      "role": "limitation",
+      "layout": "bullets",
+      "claim": "What this evidence does not cover",
+      "bullets": [
+        {"text": "Limitation quoted or closely paraphrased from the paper", "level": 0}
+      ],
+      "evidence": ["E3"],
+      "notes": {
+        "transition": "Name the limits before the audience does",
+        "emphasis": "The limit that most changes how the result should be used",
+        "backup": "Section 4 for the authors' own discussion",
+        "seconds": 40
+      }
+    }
+  ]
+}

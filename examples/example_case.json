@@ -1,0 +1,20 @@
+{
+  "_comment": "EXAMPLE ONLY - synthetic input invented to show the interface. It is not one of the platform's cases and not a prepared answer.",
+  "case_id": "example-000",
+  "title": "Example: 10-minute lab meeting talk",
+  "paper": "input/paper.pdf",
+  "template": "input/template.pptx",
+  "audience": "lab meeting",
+  "duration": 10,
+  "max_slides": 8,
+  "output_contract": {
+    "fields": {
+      "editable_pptx": "path to the editable deck",
+      "page_evidence_map": "path to the page-level evidence map",
+      "rendered_pdf": "path to the exported pdf",
+      "speaker_notes": "how notes were produced",
+      "qa_report": "path to the self-check report",
+      "status": "success | partial | failed"
+    }
+  }
+}
