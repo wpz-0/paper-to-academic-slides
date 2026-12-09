@@ -1,0 +1,147 @@
+{
+  "_comment": "EXAMPLE ONLY - a filled outline for a synthetic two-page paper, to show the shape of the file the agent authors. Not a prepared answer for any real case.",
+  "case_id": "example-000",
+  "deck": {
+    "title": "Block routing cuts attention memory by 41% at 128k tokens",
+    "subtitle": "Paper summary for lab meeting",
+    "authors": "A. Author, B. Author",
+    "venue": "Example University, 2026",
+    "audience": "lab meeting",
+    "language": "en"
+  },
+  "mainline": {
+    "problem": "Attention memory grows quadratically with context length, so 128k-token inputs do not fit",
+    "gap": "Prior work buys memory with accuracy, so long-context models either do not fit or answer worse",
+    "approach": "Route tokens through 16 learned blocks with a top-k of 256",
+    "key_evidence": [
+      "Memory falls from 41% to 24% of the baseline at 128k tokens (Figure 1)",
+      "Accuracy stays within 0.4 points at 2.1x speed-up (Table 1)"
+    ],
+    "conclusion": "Learned block routing keeps long-document accuracy within 0.4 points while cutting memory and time",
+    "limitations": [
+      "Evaluation covers English only",
+      "Retrieval quality was not measured"
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "section",
+      "locator": "1 Introduction",
+      "page": 1,
+      "verbatim": "Transformer memory grows quadratically with sequence length",
+      "note": "Opening claim of the paper; no conditions attached"
+    },
+    {
+      "id": "E2",
+      "kind": "figure",
+      "locator": "Figure 1",
+      "page": 1,
+      "verbatim": "Memory usage versus context length for baseline and ours",
+      "note": "Read the curves, do not restate the caption as a result"
+    },
+    {
+      "id": "E3",
+      "kind": "table",
+      "locator": "Table 1",
+      "page": 1,
+      "verbatim": "Accuracy on three benchmarks",
+      "note": "Baseline 71.2 vs ours 70.9; 2.1x speed-up at 128k tokens"
+    },
+    {
+      "id": "E4",
+      "kind": "section",
+      "locator": "4 Limitations",
+      "page": 2,
+      "verbatim": "We evaluate only English",
+      "note": "Authors' own statement, page 2"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s01",
+      "role": "title",
+      "layout": "title",
+      "claim": "Block routing cuts attention memory by 41% at 128k tokens",
+      "subtitle": "Paper summary for lab meeting",
+      "evidence": ["E1"],
+      "notes": {
+        "transition": "Start with the cost of a 128k-token context, not with the paper title",
+        "emphasis": "41% is the number to remember; it is the paper's, not ours",
+        "backup": "",
+        "seconds": 30
+      }
+    },
+    {
+      "id": "s02",
+      "role": "problem",
+      "layout": "bullets",
+      "claim": "Attention memory grows quadratically with context length",
+      "bullets": [
+        {"text": "128k-token inputs no longer fit in memory", "level": 0},
+        {"text": "Prior work buys memory with accuracy", "level": 0}
+      ],
+      "evidence": ["E1"],
+      "notes": {
+        "transition": "Name the cost before naming any method",
+        "emphasis": "The trade-off is the villain of this talk",
+        "backup": "Section 1, third paragraph, for the growth argument",
+        "seconds": 45
+      }
+    },
+    {
+      "id": "s03",
+      "role": "method",
+      "layout": "figure_left",
+      "claim": "Routing keeps 16 learned blocks of 256 tokens each",
+      "bullets": [
+        {"text": "16 learned blocks", "level": 0},
+        {"text": "top-k of 256 tokens per block", "level": 0}
+      ],
+      "evidence": ["E2"],
+      "notes": {
+        "transition": "From the cost to the mechanism",
+        "emphasis": "Routing is learned, not a fixed stride",
+        "backup": "Section 2 for the routing rule",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "s04",
+      "role": "result",
+      "layout": "table",
+      "claim": "Accuracy stays within 0.4 points at 2.1x speed-up",
+      "table": {
+        "rows": [
+          ["setting", "accuracy"],
+          ["baseline", "71.2"],
+          ["ours", "70.9"]
+        ]
+      },
+      "evidence": ["E3"],
+      "notes": {
+        "transition": "Numbers first, interpretation second",
+        "emphasis": "The gap is 0.4 points, not zero - say it out loud",
+        "backup": "Full Table 1 in the paper, including the rows not shown here",
+        "seconds": 60
+      }
+    },
+    {
+      "id": "s05",
+      "role": "limitation",
+      "layout": "bullets",
+      "claim": "The evidence covers English only and skips retrieval quality",
+      "bullets": [
+        {"text": "We evaluate only English", "level": 0},
+        {"text": "Retrieval quality was not measured", "level": 0}
+      ],
+      "evidence": ["E4"],
+      "notes": {
+        "transition": "Name the limits before the audience does",
+        "emphasis": "This is where follow-up work starts",
+        "backup": "Section 4, page 2",
+        "seconds": 40
+      }
+    }
+  ]
+}
